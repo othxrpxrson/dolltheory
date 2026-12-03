@@ -19,9 +19,13 @@ button{font:inherit;cursor:pointer}
 .prin{margin-top:.7rem;width:100%;padding:.75rem;border:0;border-radius:10px;background:linear-gradient(135deg,var(--rosa3),var(--vino));color:#fff;font-weight:600}
 .buscar{position:sticky;top:0;z-index:2;padding:.7rem 1rem;background:rgba(14,10,13,.85);backdrop-filter:blur(10px)}
 .lista{max-width:720px;margin:auto;padding:0 .8rem;display:flex;flex-direction:column;gap:.6rem}
-.item{display:flex;gap:.8rem;align-items:center;padding:.6rem;border-radius:14px;background:#1a1016;border:1px solid rgba(224,84,188,.25)}
+.item{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;padding:.6rem;border-radius:14px;background:#1a1016;border:1px solid rgba(224,84,188,.25)}
 .item img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:radial-gradient(circle,#7a1458,#3D0A28)}
-.item.vendido{opacity:.45}
+.item.vendido>img,.item.vendido>.datos{opacity:.45}
+.estilos{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
+.estilos span{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rosa2);margin-right:.2rem}
+.estilos button{padding:.28rem .7rem;border-radius:999px;border:1px dashed rgba(255,159,224,.4);background:transparent;color:var(--rosa1);font-size:.75rem}
+.estilos button[aria-pressed=true]{border-style:solid;border-color:var(--rosa2);background:linear-gradient(135deg,var(--rosa3),var(--vino));color:#fff}
 .datos{flex:1;min-width:0}
 .datos b{display:block;font-size:.9rem;font-weight:600}
 .datos small{opacity:.75}
@@ -40,7 +44,7 @@ a{color:var(--rosa2)}
 </head>
 <body>
 <h1>Mis prendas ✦</h1>
-<p class="sub">Toca el estado de cada prenda y luego «Guardar cambios». La página pública se actualiza en 1–2 minutos.</p>
+<p class="sub">Toca el estado y los estilos de cada prenda y luego «Guardar cambios». La página pública se actualiza en 1–2 minutos.</p>
 
 <div class="caja" id="login">
   <p><b>Primera vez en este celular/PC:</b> pega tu clave de GitHub (token). Se guarda solo en este dispositivo.</p>
@@ -66,6 +70,8 @@ let datos, sha, cambios = 0;
 const b64aTexto = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
 const textoAb64 = t => { let s = ''; new TextEncoder().encode(t).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
 const cab = () => ({ Authorization: `Bearer ${localStorage.dtToken}`, Accept: 'application/vnd.github+json' });
+const ESTILOS = ['Coquette', 'Gótico', 'Grunge', 'Y2K', 'Fairy', 'Preppy'];
+const lst = v => [].concat(v || []).filter(Boolean);
 const estadoDe = p => p.disponible === false ? 'vendido' : (p.estado || 'disponible');
 
 async function cargar() {
@@ -82,24 +88,32 @@ function pintar() {
     const e = estadoDe(p);
     return `<div class="item ${e}" data-id="${p.id}"><img src="${p.foto}" alt="">
       <div class="datos"><b>${p.id} · ${p.nombre}</b><small>S/ ${p.precio} · Talla ${p.talla}</small></div>
-      <div class="estados">${['disponible', 'separado', 'vendido'].map(x => `<button data-e="${x}" aria-pressed="${x === e}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>`;
+      <div class="estados">${['disponible', 'separado', 'vendido'].map(x => `<button data-e="${x}" aria-pressed="${x === e}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div>
+      <div class="estilos"><span>Estilo:</span>${[...new Set([...ESTILOS, ...datos.productos.flatMap(x => lst(x.estilo))])].map(s => `<button data-s="${s}" aria-pressed="${lst(p.estilo).includes(s)}">${s}</button>`).join('')}</div></div>`;
   }).join('');
 }
 
+const marcar = () => { cambios++; $('guardar').disabled = false; $('msg').textContent = `${cambios} cambio(s) sin guardar`; pintar(); };
 $('lista').onclick = e => {
+  const st = e.target.closest('button[data-s]');
+  if (st) {
+    const p = datos.productos.find(x => x.id === st.closest('.item').dataset.id), l = lst(p.estilo), s = st.dataset.s;
+    const n = l.includes(s) ? l.filter(x => x !== s) : [...l, s];
+    p.estilo = n.length > 1 ? n : (n[0] || '');
+    return marcar();
+  }
   const b = e.target.closest('button[data-e]'); if (!b) return;
   const p = datos.productos.find(x => x.id === b.closest('.item').dataset.id);
   if (estadoDe(p) === b.dataset.e) return;
   p.disponible = true;
   if (b.dataset.e === 'disponible') delete p.estado; else p.estado = b.dataset.e;
-  cambios++; $('guardar').disabled = false; $('msg').textContent = `${cambios} cambio(s) sin guardar`;
-  pintar();
+  marcar();
 };
 
 $('guardar').onclick = async () => {
   $('guardar').disabled = true; $('msg').textContent = 'Guardando...';
   const r = await fetch(API, { method: 'PUT', headers: cab(), body: JSON.stringify({
-    message: 'Disponibilidad actualizada desde Mis prendas', sha, branch: 'main',
+    message: 'Cambios desde Mis prendas', sha, branch: 'main',
     content: textoAb64(JSON.stringify(datos, null, 1) + '\n') }) });
   if (r.ok) { sha = (await r.json()).content.sha; cambios = 0; $('msg').textContent = '✓ Guardado. El catálogo se actualiza en 1–2 min.'; }
   else if (r.status === 409) { $('msg').textContent = 'Hubo otro cambio a la vez. Recargando, repite el cambio.'; await cargar(); }

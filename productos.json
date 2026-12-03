@@ -87,7 +87,7 @@
    "estilo": "Grunge",
    "foto": "img/sinfondo/08.webp",
    "disponible": true,
-   "estado": "vendido"
+   "estado": "separado"
   },
   {
    "id": "09",
@@ -280,10 +280,7 @@
    "precio": 75,
    "talla": "S",
    "tipo": "Conjuntos",
-   "estilo": [
-    "Fairy",
-    "Preppy"
-   ],
+   "estilo": "Preppy",
    "foto": "img/sinfondo/27.webp",
    "disponible": true
   },
@@ -303,7 +300,7 @@
    "precio": 22,
    "talla": "S",
    "tipo": "Tops",
-   "estilo": "Y2K",
+   "estilo": "",
    "foto": "img/sinfondo/29.webp",
    "disponible": true
   },

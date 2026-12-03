@@ -74,7 +74,8 @@
    "tipo": "Conjuntos",
    "estilo": "Preppy",
    "foto": "img/sinfondo/07.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "vendido"
   },
   {
    "id": "08",
@@ -85,7 +86,7 @@
    "estilo": "Grunge",
    "foto": "img/sinfondo/08.webp",
    "disponible": true,
-   "estado": "separado"
+   "estado": "vendido"
   },
   {
    "id": "09",

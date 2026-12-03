@@ -1,0 +1,264 @@
+{
+ "tienda": "Doll Theory",
+ "instagram": "dolltheory.pe",
+ "whatsapp": "",
+ "promos": "2 prendas -10% · 3 prendas -15% · 4 o más -20%",
+ "envios": "Trujillo por Yango · resto del Perú por Shalom (envío aparte)",
+ "pago": "Yape",
+ "productos": [
+  {
+   "id": "01",
+   "nombre": "Top rosa con lazo",
+   "precio": 25,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/01.webp",
+   "disponible": true
+  },
+  {
+   "id": "02",
+   "nombre": "Top tejido blanco",
+   "precio": 35,
+   "talla": "M pequeña",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/02.webp",
+   "disponible": true
+  },
+  {
+   "id": "03",
+   "nombre": "Top rosa de encaje",
+   "precio": 22,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/03.webp",
+   "disponible": true
+  },
+  {
+   "id": "04",
+   "nombre": "Jean flare con correa corazón",
+   "precio": 70,
+   "talla": "S",
+   "tipo": "Pantalones",
+   "estilo": "Y2K",
+   "foto": "img/sinfondo/04.webp",
+   "disponible": true
+  },
+  {
+   "id": "05",
+   "nombre": "Top gris con encaje",
+   "precio": 20,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/05.webp",
+   "disponible": true
+  },
+  {
+   "id": "06",
+   "nombre": "Top crema con encaje",
+   "precio": 20,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/06.webp",
+   "disponible": true
+  },
+  {
+   "id": "07",
+   "nombre": "Conjunto blusa y falda",
+   "precio": 95,
+   "talla": "S",
+   "tipo": "Conjuntos",
+   "estilo": "Preppy",
+   "foto": "img/sinfondo/07.webp",
+   "disponible": true
+  },
+  {
+   "id": "08",
+   "nombre": "Top con peluche",
+   "precio": 45,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Grunge",
+   "foto": "img/sinfondo/08.webp",
+   "disponible": true,
+   "estado": "separado"
+  },
+  {
+   "id": "09",
+   "nombre": "Top gótico con alas",
+   "precio": 25,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "",
+   "foto": "img/sinfondo/09.webp",
+   "disponible": true,
+   "estado": "vendido"
+  },
+  {
+   "id": "10",
+   "nombre": "Top halter azul mariposa",
+   "precio": 23,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Fairy",
+   "foto": "img/sinfondo/10.webp",
+   "disponible": true
+  },
+  {
+   "id": "11",
+   "nombre": "Top azul con encaje",
+   "precio": 30,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Fairy",
+   "foto": "img/sinfondo/11.webp",
+   "disponible": true
+  },
+  {
+   "id": "12",
+   "nombre": "Top strapless animal print",
+   "precio": 28,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Y2K",
+   "foto": "img/sinfondo/12.webp",
+   "disponible": true
+  },
+  {
+   "id": "13",
+   "nombre": "Corset lila con cordones",
+   "precio": 45,
+   "talla": "S",
+   "tipo": "Corsets",
+   "estilo": "",
+   "foto": "img/sinfondo/13.webp",
+   "disponible": true
+  },
+  {
+   "id": "14",
+   "nombre": "Top marrón manga campana",
+   "precio": 40,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/14.webp",
+   "disponible": true
+  },
+  {
+   "id": "15",
+   "nombre": "Top vino tejido",
+   "precio": 35,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "",
+   "foto": "img/sinfondo/15.webp",
+   "disponible": true
+  },
+  {
+   "id": "16",
+   "nombre": "Top rayas azul y negro",
+   "precio": 35,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Grunge",
+   "foto": "img/sinfondo/16.webp",
+   "disponible": true,
+   "estado": "vendido"
+  },
+  {
+   "id": "17",
+   "nombre": "Top olivo floral",
+   "precio": 30,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Fairy",
+   "foto": "img/sinfondo/17.webp",
+   "disponible": true
+  },
+  {
+   "id": "18",
+   "nombre": "Corset gótico rojo y negro",
+   "precio": 65,
+   "talla": "S",
+   "tipo": "Corsets",
+   "estilo": "Gótico",
+   "foto": "img/sinfondo/18.webp",
+   "disponible": true
+  },
+  {
+   "id": "19",
+   "nombre": "Mini falda de cuadros rojos",
+   "precio": 30,
+   "talla": "S",
+   "tipo": "Faldas",
+   "estilo": "Grunge",
+   "foto": "img/sinfondo/19.webp",
+   "disponible": true
+  },
+  {
+   "id": "20",
+   "nombre": "Top terciopelo vino con cordones",
+   "precio": 38,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Gótico",
+   "foto": "img/sinfondo/20.webp",
+   "disponible": true
+  },
+  {
+   "id": "21",
+   "nombre": "Top terciopelo vino con lazos",
+   "precio": 38,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Gótico",
+   "foto": "img/sinfondo/21.webp",
+   "disponible": true
+  },
+  {
+   "id": "22",
+   "nombre": "Polo doble capa rosa y negro",
+   "precio": 35,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Y2K",
+   "foto": "img/sinfondo/22.webp",
+   "disponible": true
+  },
+  {
+   "id": "23",
+   "nombre": "Corset largo negro y rojo",
+   "precio": 75,
+   "talla": "S",
+   "tipo": "Corsets",
+   "estilo": "Gótico",
+   "foto": "img/sinfondo/23.webp",
+   "disponible": true
+  },
+  {
+   "id": "24",
+   "nombre": "Corset fucsia con cordones",
+   "precio": 50,
+   "talla": "S",
+   "tipo": "Corsets",
+   "estilo": "",
+   "foto": "img/sinfondo/24.webp",
+   "disponible": true
+  },
+  {
+   "id": "25",
+   "nombre": "Top rojo con encaje telaraña",
+   "precio": 38,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Gótico",
+   "foto": "img/sinfondo/25.webp",
+   "disponible": true
+  }
+ ],
+ "separar": "Separa tu prenda desde S/ 5"
+}

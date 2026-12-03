@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Doll Theory · Mis prendas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--rosa1:#FFE0E6;--rosa2:#FF9FE0;--rosa3:#E054BC;--vino:#B0106A;--morado:#3D0A28;--negro:#0E0A0D}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(180deg,#4a0c33,#160a12 40%,var(--negro)) fixed;color:var(--rosa1);font-family:Inter,system-ui,sans-serif;min-height:100vh;padding-bottom:6rem}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:2rem;text-align:center;padding:1.4rem 1rem .3rem;color:var(--rosa2)}
+.sub{text-align:center;font-size:.85rem;opacity:.8;padding:0 1rem 1rem}
+.caja{max-width:560px;margin:1rem auto;padding:1.2rem;border:1px solid rgba(224,84,188,.4);border-radius:16px;background:rgba(20,12,18,.8)}
+.caja p{font-size:.88rem;line-height:1.5;margin-bottom:.6rem}
+input{width:100%;padding:.7rem;border-radius:10px;border:1px solid var(--rosa3);background:#1a1016;color:var(--rosa1);font:inherit}
+button{font:inherit;cursor:pointer}
+.prin{margin-top:.7rem;width:100%;padding:.75rem;border:0;border-radius:10px;background:linear-gradient(135deg,var(--rosa3),var(--vino));color:#fff;font-weight:600}
+.buscar{position:sticky;top:0;z-index:2;padding:.7rem 1rem;background:rgba(14,10,13,.85);backdrop-filter:blur(10px)}
+.lista{max-width:720px;margin:auto;padding:0 .8rem;display:flex;flex-direction:column;gap:.6rem}
+.item{display:flex;gap:.8rem;align-items:center;padding:.6rem;border-radius:14px;background:#1a1016;border:1px solid rgba(224,84,188,.25)}
+.item img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:radial-gradient(circle,#7a1458,#3D0A28)}
+.item.vendido{opacity:.45}
+.datos{flex:1;min-width:0}
+.datos b{display:block;font-size:.9rem;font-weight:600}
+.datos small{opacity:.75}
+.estados{display:flex;flex-direction:column;gap:.25rem}
+.estados button{padding:.3rem .6rem;border-radius:999px;border:1px solid rgba(224,84,188,.35);background:transparent;color:var(--rosa1);font-size:.75rem}
+.estados button[aria-pressed=true][data-e=disponible]{background:#2f7a4a;border-color:#6fdc98}
+.estados button[aria-pressed=true][data-e=separado]{background:#a86a10;border-color:#ffc46b}
+.estados button[aria-pressed=true][data-e=vendido]{background:var(--vino);border-color:var(--rosa2)}
+.barra{position:fixed;bottom:0;left:0;right:0;padding:.8rem 1rem;background:rgba(14,10,13,.92);backdrop-filter:blur(10px);border-top:1px solid var(--rosa3);display:flex;gap:.8rem;align-items:center;justify-content:center}
+.barra .prin{margin:0;max-width:320px}
+.barra .prin:disabled{opacity:.4}
+#msg{font-size:.85rem}
+.oculto{display:none}
+a{color:var(--rosa2)}
+</style>
+</head>
+<body>
+<h1>Mis prendas ✦</h1>
+<p class="sub">Toca el estado de cada prenda y luego «Guardar cambios». La página pública se actualiza en 1–2 minutos.</p>
+
+<div class="caja" id="login">
+  <p><b>Primera vez en este celular/PC:</b> pega tu clave de GitHub (token). Se guarda solo en este dispositivo.</p>
+  <p>Cómo sacarla: en GitHub → Settings → Developer settings → Fine-grained tokens → Generate new token → Repository access: solo <b>dolltheory</b> → Permissions → Contents: <b>Read and write</b>.</p>
+  <input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
+  <button class="prin" id="entrar">Entrar</button>
+  <p id="err" style="color:#ffb0b0;margin-top:.6rem"></p>
+</div>
+
+<div id="panel" class="oculto">
+  <div class="buscar"><input id="q" placeholder="Buscar prenda..."></div>
+  <div class="lista" id="lista"></div>
+  <div class="barra"><span id="msg"></span><button class="prin" id="guardar" disabled>Guardar cambios</button></div>
+  <p class="sub" style="margin-top:1.5rem"><a href="#" id="salir">Cerrar sesión en este dispositivo</a> · <a href="./">Ver catálogo</a></p>
+</div>
+
+<script>
+const REPO = 'othxrpxrson/dolltheory', RUTA = 'productos.json';
+const API = `https://api.github.com/repos/${REPO}/contents/${RUTA}`;
+const $ = id => document.getElementById(id);
+let datos, sha, cambios = 0;
+
+const b64aTexto = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, '')), c => c.charCodeAt(0)));
+const textoAb64 = t => { let s = ''; new TextEncoder().encode(t).forEach(c => s += String.fromCharCode(c)); return btoa(s); };
+const cab = () => ({ Authorization: `Bearer ${localStorage.dtToken}`, Accept: 'application/vnd.github+json' });
+const estadoDe = p => p.disponible === false ? 'vendido' : (p.estado || 'disponible');
+
+async function cargar() {
+  const r = await fetch(API + '?ref=main&t=' + Date.now(), { headers: cab() });
+  if (!r.ok) throw new Error(r.status === 401 ? 'La clave no es válida o venció.' : r.status === 404 ? 'La clave no tiene acceso al repositorio dolltheory.' : 'Error ' + r.status);
+  const j = await r.json(); sha = j.sha; datos = JSON.parse(b64aTexto(j.content));
+  $('login').classList.add('oculto'); $('panel').classList.remove('oculto');
+  pintar();
+}
+
+function pintar() {
+  const q = $('q').value.toLowerCase();
+  $('lista').innerHTML = datos.productos.filter(p => p.nombre.toLowerCase().includes(q)).map(p => {
+    const e = estadoDe(p);
+    return `<div class="item ${e}" data-id="${p.id}"><img src="${p.foto}" alt="">
+      <div class="datos"><b>${p.id} · ${p.nombre}</b><small>S/ ${p.precio} · Talla ${p.talla}</small></div>
+      <div class="estados">${['disponible', 'separado', 'vendido'].map(x => `<button data-e="${x}" aria-pressed="${x === e}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div></div>`;
+  }).join('');
+}
+
+$('lista').onclick = e => {
+  const b = e.target.closest('button[data-e]'); if (!b) return;
+  const p = datos.productos.find(x => x.id === b.closest('.item').dataset.id);
+  if (estadoDe(p) === b.dataset.e) return;
+  p.disponible = true;
+  if (b.dataset.e === 'disponible') delete p.estado; else p.estado = b.dataset.e;
+  cambios++; $('guardar').disabled = false; $('msg').textContent = `${cambios} cambio(s) sin guardar`;
+  pintar();
+};
+
+$('guardar').onclick = async () => {
+  $('guardar').disabled = true; $('msg').textContent = 'Guardando...';
+  const r = await fetch(API, { method: 'PUT', headers: cab(), body: JSON.stringify({
+    message: 'Disponibilidad actualizada desde Mis prendas', sha, branch: 'main',
+    content: textoAb64(JSON.stringify(datos, null, 1) + '\n') }) });
+  if (r.ok) { sha = (await r.json()).content.sha; cambios = 0; $('msg').textContent = '✓ Guardado. El catálogo se actualiza en 1–2 min.'; }
+  else if (r.status === 409) { $('msg').textContent = 'Hubo otro cambio a la vez. Recargando, repite el cambio.'; await cargar(); }
+  else { $('msg').textContent = 'No se pudo guardar (error ' + r.status + ').'; $('guardar').disabled = false; }
+};
+
+$('q').oninput = pintar;
+$('entrar').onclick = async () => {
+  localStorage.dtToken = $('token').value.trim(); $('err').textContent = '';
+  try { await cargar(); } catch (e) { $('err').textContent = e.message; }
+};
+$('salir').onclick = e => { e.preventDefault(); localStorage.removeItem('dtToken'); location.reload(); };
+addEventListener('beforeunload', e => { if (cambios) e.preventDefault(); });
+if (localStorage.dtToken) cargar().catch(e => { $('err').textContent = e.message; });
+</script>
+</body>
+</html>

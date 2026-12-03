@@ -167,8 +167,7 @@
    "tipo": "Tops",
    "estilo": "Grunge",
    "foto": "img/sinfondo/16.webp",
-   "disponible": true,
-   "estado": "vendido"
+   "disponible": true
   },
   {
    "id": "17",
@@ -228,7 +227,8 @@
    "tipo": "Tops",
    "estilo": "Y2K",
    "foto": "img/sinfondo/22.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "vendido"
   },
   {
    "id": "23",

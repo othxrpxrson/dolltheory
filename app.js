@@ -29,21 +29,23 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
     if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
   }), { threshold: .12 });
 
-  const SING = { Tops: 'Top', Pantalones: 'Pantalón', Conjuntos: 'Conjunto', Corsets: 'Corset', Faldas: 'Falda' };
+  const lst = v => [].concat(v || []).filter(Boolean);
+  const SING = { Vestidos: 'Vestido', Tops: 'Top', Pantalones: 'Pantalón', Conjuntos: 'Conjunto', Corsets: 'Corset', Faldas: 'Falda' };
   const filtro = { tipo: 'Todo', estilo: 'Todo' };
   const pintar = () => {
-    const lista = d.productos.filter(p => (filtro.tipo === 'Todo' || p.tipo === filtro.tipo) && (filtro.estilo === 'Todo' || p.estilo === filtro.estilo));
+    const lista = d.productos.filter(p => (filtro.tipo === 'Todo' || p.tipo === filtro.tipo) && (filtro.estilo === 'Todo' || lst(p.estilo).includes(filtro.estilo)));
     if (!lista.length) { $('grid').innerHTML = '<p class="vacio">No hay prendas con ese filtro ✦</p>'; return; }
     $('grid').innerHTML = lista.map((p, i) => `<article class="card${sep(p) ? ' separado' : ''}" style="transition-delay:${(i % 4) * 80}ms">
       <div class="card-in">
         <div class="escena" data-id="${p.id}" style="${tono(+p.id)};animation-delay:-${(i * .7) % 4.5}s">
           <span class="etiqueta">${SING[p.tipo] || p.tipo}</span>
           ${sep(p) ? '<span class="sello">Separado</span>' : ''}
-          ${p.estilo ? `<span class="etiqueta estilo">${p.estilo}</span>` : ''}
+          ${lst(p.estilo).length ? `<span class="etiqueta estilo">${lst(p.estilo).join(' · ')}</span>` : ''}
           <img src="${p.foto}" alt="${p.nombre}" loading="lazy">
         </div>
         <div class="info"><h2>${p.nombre}</h2>
           <div class="meta"><span class="precio">S/ ${p.precio}</span><span>Talla ${p.talla}</span></div>
+          ${p.detalle ? `<p class="detalle">⚠ Detalle de uso</p>` : ''}
           ${pedir(p)}</div>
       </div></article>`).join('');
     $('grid').querySelectorAll('.card').forEach(c => obs.observe(c));
@@ -58,11 +60,18 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
     $('vista-nombre').textContent = p.nombre;
     $('vista-precio').textContent = `S/ ${p.precio}`;
     $('vista-talla').textContent = `Talla ${p.talla}`;
+    $('vista-detalle').textContent = p.detalle ? `⚠ ${p.detalle}` : '';
+    $('vista-fotos').innerHTML = p.foto2 ? [p.foto, p.foto2].map((f, i) => `<button class="mini${i ? '' : ' activa'}" data-f="${f}"><img src="${f}" alt="Foto ${i + 1}"></button>`).join('') : '';
     $('vista-sep').textContent = sep(p) ? '' : `✦ ${d.separar}`;
     $('vista-btn').innerHTML = sep(p) ? '<p class="sello-txt">Separado · escríbenos por si se libera</p>' + pedir(p) : pedir(p);
     $('vista').showModal();
   };
   $('vista').onclick = e => { if (e.target === $('vista')) $('vista').close(); };
+  $('vista-fotos').onclick = e => {
+    const b = e.target.closest('.mini'); if (!b) return;
+    $('vista-img').src = b.dataset.f;
+    $('vista-fotos').querySelectorAll('.mini').forEach(x => x.classList.toggle('activa', x === b));
+  };
 
   // Inclinación 3D suave al pasar el mouse
   $('grid').onpointermove = e => {
@@ -73,7 +82,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   $('grid').onpointerout = e => { const c = e.target.closest('.card-in'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; };
 
   const fila = (clave, nombre) => `<div class="fila" data-clave="${clave}"><span class="fila-nombre">${nombre}</span>` +
-    ['Todo', ...new Set(d.productos.map(p => p[clave]).filter(Boolean))].map(t => `<button aria-pressed="${t === 'Todo'}">${t}</button>`).join('') + '</div>';
+    ['Todo', ...new Set(d.productos.flatMap(p => lst(p[clave])))].map(t => `<button aria-pressed="${t === 'Todo'}">${t}</button>`).join('') + '</div>';
   $('filtros').innerHTML = fila('tipo', 'Prenda') + fila('estilo', 'Estilo');
   $('filtros').onclick = e => {
     if (e.target.tagName !== 'BUTTON') return;

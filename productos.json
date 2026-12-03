@@ -258,6 +258,84 @@
    "estilo": "Gótico",
    "foto": "img/sinfondo/25.webp",
    "disponible": true
+  },
+  {
+   "id": "26",
+   "nombre": "Camisola rayas con encaje",
+   "precio": 25,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": [
+    "Coquette",
+    "Grunge"
+   ],
+   "foto": "img/sinfondo/26.webp",
+   "disponible": true
+  },
+  {
+   "id": "27",
+   "nombre": "Conjunto margaritas 2 piezas",
+   "precio": 75,
+   "talla": "S",
+   "tipo": "Conjuntos",
+   "estilo": [
+    "Fairy",
+    "Preppy"
+   ],
+   "foto": "img/sinfondo/27.webp",
+   "disponible": true
+  },
+  {
+   "id": "28",
+   "nombre": "Vestido corset negro",
+   "precio": 65,
+   "talla": "S",
+   "tipo": "Vestidos",
+   "estilo": "Gótico",
+   "foto": "img/sinfondo/28.webp",
+   "disponible": true
+  },
+  {
+   "id": "29",
+   "nombre": "Top marrón con lazo",
+   "precio": 22,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Y2K",
+   "foto": "img/sinfondo/29.webp",
+   "disponible": true
+  },
+  {
+   "id": "30",
+   "nombre": "Top rosa coquette con encaje",
+   "precio": 30,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/30.webp",
+   "disponible": true
+  },
+  {
+   "id": "31",
+   "nombre": "Camisola vichy con encaje",
+   "precio": 28,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": "Coquette",
+   "foto": "img/sinfondo/31.webp",
+   "disponible": true
+  },
+  {
+   "id": "32",
+   "nombre": "Mini falda cuadros con argollas",
+   "precio": 15,
+   "talla": "S",
+   "tipo": "Faldas",
+   "estilo": "Grunge",
+   "foto": "img/sinfondo/32.webp",
+   "disponible": true,
+   "detalle": "Tiene un detalle de uso (ver 2.ª foto)",
+   "foto2": "img/detalles/32.webp"
   }
  ],
  "separar": "Separa tu prenda desde S/ 5"

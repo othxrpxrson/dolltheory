@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python sync_instagram.py
+      - run: if [ -z "$IG_TOKEN" ]; then echo "Sin token aun"; exit 0; fi; python sync_instagram.py
         env: { IG_TOKEN: "${{ secrets.IG_TOKEN }}" }
       - run: |
           git config user.name "catalogo-bot"; git config user.email "bot@users.noreply.github.com"

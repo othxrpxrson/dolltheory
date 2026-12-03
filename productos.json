@@ -14,7 +14,8 @@
    "tipo": "Tops",
    "estilo": "Coquette",
    "foto": "img/sinfondo/01.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "vendido"
   },
   {
    "id": "02",
@@ -44,7 +45,8 @@
    "tipo": "Pantalones",
    "estilo": "Y2K",
    "foto": "img/sinfondo/04.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "vendido"
   },
   {
    "id": "05",
@@ -74,8 +76,7 @@
    "tipo": "Conjuntos",
    "estilo": "Preppy",
    "foto": "img/sinfondo/07.webp",
-   "disponible": true,
-   "estado": "vendido"
+   "disponible": true
   },
   {
    "id": "08",

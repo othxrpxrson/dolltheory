@@ -22,6 +22,9 @@ button{font:inherit;cursor:pointer}
 .item{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;padding:.6rem;border-radius:14px;background:#1a1016;border:1px solid rgba(224,84,188,.25)}
 .item img{width:64px;height:64px;object-fit:contain;border-radius:10px;background:radial-gradient(circle,#7a1458,#3D0A28)}
 .item.vendido>img,.item.vendido>.datos{opacity:.45}
+.det{flex-basis:100%;display:flex;gap:.4rem;align-items:center}
+.det span{font-family:"Cormorant Garamond",serif;font-style:italic;color:#ffc4a8;flex:none}
+.det input{padding:.4rem .6rem;font-size:.8rem;border-color:rgba(255,196,168,.4)}
 .estilos{flex-basis:100%;display:flex;flex-wrap:wrap;gap:.3rem;align-items:center}
 .estilos span{font-family:"Cormorant Garamond",serif;font-style:italic;color:var(--rosa2);margin-right:.2rem}
 .estilos button{padding:.28rem .7rem;border-radius:999px;border:1px dashed rgba(255,159,224,.4);background:transparent;color:var(--rosa1);font-size:.75rem}
@@ -89,7 +92,8 @@ function pintar() {
     return `<div class="item ${e}" data-id="${p.id}"><img src="${p.foto}" alt="">
       <div class="datos"><b>${p.id} · ${p.nombre}</b><small>S/ ${p.precio} · Talla ${p.talla}</small></div>
       <div class="estados">${['disponible', 'separado', 'vendido'].map(x => `<button data-e="${x}" aria-pressed="${x === e}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div>
-      <div class="estilos"><span>Estilo:</span>${[...new Set([...ESTILOS, ...datos.productos.flatMap(x => lst(x.estilo))])].map(s => `<button data-s="${s}" aria-pressed="${lst(p.estilo).includes(s)}">${s}</button>`).join('')}</div></div>`;
+      <div class="estilos"><span>Estilo:</span>${[...new Set([...ESTILOS, ...datos.productos.flatMap(x => lst(x.estilo))])].map(s => `<button data-s="${s}" aria-pressed="${lst(p.estilo).includes(s)}">${s}</button>`).join('')}</div>
+      <label class="det"><span>Detalle:</span><input data-d value="${(p.detalle || '').replace(/"/g, '&quot;')}" placeholder="ej. pequeña mancha, cierre flojo (vacío = sin detalle)"></label></div>`;
   }).join('');
 }
 
@@ -120,6 +124,13 @@ $('guardar').onclick = async () => {
   else { $('msg').textContent = 'No se pudo guardar (error ' + r.status + ').'; $('guardar').disabled = false; }
 };
 
+$('lista').onchange = e => {
+  if (!e.target.matches('[data-d]')) return;
+  const p = datos.productos.find(x => x.id === e.target.closest('.item').dataset.id), v = e.target.value.trim();
+  if ((p.detalle || '') === v) return;
+  if (v) p.detalle = v; else delete p.detalle;
+  marcar();
+};
 $('q').oninput = pintar;
 $('entrar').onclick = async () => {
   localStorage.dtToken = $('token').value.trim(); $('err').textContent = '';

@@ -345,6 +345,84 @@
    "estilo": "Y2K",
    "foto": "img/sinfondo/36.webp",
    "disponible": true
+  },
+  {
+   "id": "33",
+   "nombre": "Polerón rojo con lazo de encaje",
+   "precio": 45,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": [
+    "Coquette",
+    "Gótico"
+   ],
+   "foto": "img/sinfondo/33.webp",
+   "disponible": true
+  },
+  {
+   "id": "34",
+   "nombre": "Polo «I ♥ Zombies» negro",
+   "precio": 28,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": [
+    "Grunge",
+    "Gótico"
+   ],
+   "foto": "img/sinfondo/34.webp",
+   "disponible": true
+  },
+  {
+   "id": "35",
+   "nombre": "Jean flare con bordado de cruz",
+   "precio": 75,
+   "talla": "S",
+   "tipo": "Pantalones",
+   "estilo": [
+    "Y2K",
+    "Grunge"
+   ],
+   "foto": "img/sinfondo/35.webp",
+   "disponible": true
+  },
+  {
+   "id": "37",
+   "nombre": "Abrigo crema con cuello de pelo",
+   "precio": 85,
+   "talla": "S",
+   "tipo": "Abrigos",
+   "estilo": [
+    "Coquette",
+    "Preppy"
+   ],
+   "foto": "img/sinfondo/37.webp",
+   "disponible": true
+  },
+  {
+   "id": "38",
+   "nombre": "Top cuadros blanco y negro con lazo marrón",
+   "precio": 40,
+   "talla": "S",
+   "tipo": "Tops",
+   "estilo": [
+    "Preppy",
+    "Coquette"
+   ],
+   "foto": "img/sinfondo/38.webp",
+   "disponible": true
+  },
+  {
+   "id": "39",
+   "nombre": "Jean flare negro con flores verdes",
+   "precio": 75,
+   "talla": "S",
+   "tipo": "Pantalones",
+   "estilo": [
+    "Fairy",
+    "Grunge"
+   ],
+   "foto": "img/sinfondo/39.webp",
+   "disponible": true
   }
  ],
  "separar": "Separa tu prenda desde S/ 5"

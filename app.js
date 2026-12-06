@@ -30,7 +30,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   }), { threshold: .12 });
 
   const lst = v => [].concat(v || []).filter(Boolean);
-  const SING = { Vestidos: 'Vestido', Tops: 'Top', Pantalones: 'Pantalón', Conjuntos: 'Conjunto', Corsets: 'Corset', Faldas: 'Falda' };
+  const SING = { Abrigos: 'Abrigo', Vestidos: 'Vestido', Tops: 'Top', Pantalones: 'Pantalón', Conjuntos: 'Conjunto', Corsets: 'Corset', Faldas: 'Falda' };
   const filtro = { tipo: 'Todo', estilo: 'Todo' };
   const pintar = () => {
     const lista = d.productos.filter(p => (filtro.tipo === 'Todo' || p.tipo === filtro.tipo) && (filtro.estilo === 'Todo' || lst(p.estilo).includes(filtro.estilo)));

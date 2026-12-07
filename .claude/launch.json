@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "catalogo", "runtimeExecutable": "python", "runtimeArgs": ["-m", "http.server", "8411"], "port": 8411 }
+  ]
+}

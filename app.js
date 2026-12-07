@@ -98,7 +98,8 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
 (() => {
   const L = $('logo3d');
   const mover = (x, y) => {
-    const r = L.getBoundingClientRect(), px = (x - r.left) / r.width, py = (y - r.top) / r.height;
+    const r = L.getBoundingClientRect(), cl = v => Math.max(-.5, Math.min(.5, v)) + .5;
+    const px = cl((x - r.left) / r.width - .5), py = cl((y - r.top) / r.height - .5);
     L.style.setProperty('--ry', `${(px - .5) * 22}deg`); L.style.setProperty('--rx', `${(.5 - py) * 22}deg`);
     L.style.setProperty('--gx', `${px * 100}%`); L.style.setProperty('--gy', `${py * 100}%`);
   };

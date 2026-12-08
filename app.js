@@ -16,12 +16,19 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   const tira = frases.map(f => `<span>✦ ${f}</span>`).join('');
   $('cinta').innerHTML = tira + tira;
 
-  const pedir = p => {
-    const txt = encodeURIComponent(`Hola! Quiero pedir: ${p.nombre} (talla ${p.talla}) - S/ ${p.precio}`);
-    return d.whatsapp
-      ? `<a class="btn" href="https://wa.me/${d.whatsapp}?text=${txt}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
-      : `<a class="btn" href="${ig}" target="_blank" rel="noopener">Pedir por Instagram</a>`;
-  };
+  // Mensaje para el chat: nombre, precio y enlace a la foto de la prenda
+  const mensaje = p => `Hola! Quiero pedir: ${p.nombre} (talla ${p.talla}) - S/ ${p.precio}
+${new URL(p.foto, location.href).href}`;
+  const pedir = p => d.whatsapp
+    ? `<a class="btn" href="https://wa.me/${d.whatsapp}?text=${encodeURIComponent(mensaje(p))}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
+    : `<a class="btn" data-pedir="${p.id}" href="${ig}?text=${encodeURIComponent(mensaje(p))}" target="_blank" rel="noopener">Pedir por Instagram</a>`;
+  // Instagram no deja adjuntar fotos por enlace: se copia el mensaje con la foto para pegarlo en el chat
+  document.addEventListener('click', e => {
+    const a = e.target.closest('[data-pedir]'); if (!a) return;
+    const p = d.productos.find(x => x.id === a.dataset.pedir);
+    navigator.clipboard && navigator.clipboard.writeText(mensaje(p)).catch(() => {});
+    document.querySelectorAll('.aviso').forEach(t => { t.classList.add('on'); clearTimeout(t.h); t.h = setTimeout(() => t.classList.remove('on'), 4500); });
+  });
   const tono = i => `--c1:${TONOS[i % TONOS.length][0]};--c2:${TONOS[i % TONOS.length][1]}`;
 
   // Aparición al hacer scroll

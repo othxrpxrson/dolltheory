@@ -389,7 +389,8 @@
     "Grunge"
    ],
    "foto": "img/sinfondo/35.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "separado"
   },
   {
    "id": "37",

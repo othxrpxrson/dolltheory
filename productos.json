@@ -58,7 +58,8 @@
    "tipo": "Tops",
    "estilo": "Coquette",
    "foto": "img/sinfondo/05.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "separado"
   },
   {
    "id": "06",

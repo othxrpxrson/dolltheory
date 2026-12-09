@@ -475,6 +475,135 @@
       ],
       "foto": "img/sinfondo/43.webp",
       "disponible": true
+    },
+    {
+      "id": "44",
+      "nombre": "Top celeste sirena",
+      "precio": 35,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Fairy",
+        "Y2K"
+      ],
+      "foto": "img/sinfondo/44.webp",
+      "disponible": true
+    },
+    {
+      "id": "45",
+      "nombre": "Top negro con encaje y lazo blanco",
+      "precio": 28,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Coquette",
+        "Gótico"
+      ],
+      "foto": "img/sinfondo/45.webp",
+      "disponible": true
+    },
+    {
+      "id": "46",
+      "nombre": "Falda de cuadros rojos con encaje",
+      "precio": 50,
+      "talla": "S",
+      "tipo": "Faldas",
+      "estilo": [
+        "Gótico",
+        "Grunge"
+      ],
+      "foto": "img/sinfondo/46.webp",
+      "disponible": true
+    },
+    {
+      "id": "47",
+      "nombre": "Bustier rojo brillante",
+      "precio": 40,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Gótico",
+        "Y2K"
+      ],
+      "foto": "img/sinfondo/47.webp",
+      "disponible": true
+    },
+    {
+      "id": "48",
+      "nombre": "Top halter azul de malla",
+      "precio": 30,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Y2K",
+        "Grunge"
+      ],
+      "foto": "img/sinfondo/48.webp",
+      "disponible": true
+    },
+    {
+      "id": "49",
+      "nombre": "Top rosa animal print con lazo",
+      "precio": 32,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Y2K",
+        "Coquette"
+      ],
+      "foto": "img/sinfondo/49.webp",
+      "disponible": true
+    },
+    {
+      "id": "50",
+      "nombre": "Mini falda negra con volantes y encaje",
+      "precio": 20,
+      "talla": "S",
+      "tipo": "Faldas",
+      "estilo": [
+        "Gótico",
+        "Coquette"
+      ],
+      "foto": "img/sinfondo/50.webp",
+      "disponible": true
+    },
+    {
+      "id": "51",
+      "nombre": "Top negro manga larga con encaje",
+      "precio": 30,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Gótico"
+      ],
+      "foto": "img/sinfondo/51.webp",
+      "disponible": true
+    },
+    {
+      "id": "52",
+      "nombre": "Top halter Cherry Bomb",
+      "precio": 30,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Y2K"
+      ],
+      "foto": "img/sinfondo/52.webp",
+      "disponible": true
+    },
+    {
+      "id": "53",
+      "nombre": "Top rayas rosa y negro con calavera",
+      "precio": 5,
+      "talla": "S",
+      "tipo": "Tops",
+      "estilo": [
+        "Grunge",
+        "Y2K"
+      ],
+      "foto": "img/sinfondo/53.webp",
+      "disponible": true,
+      "detalle": "Tiene detalles de uso, por eso está a precio especial."
     }
   ],
   "separar": "Separa tu prenda desde S/ 6"

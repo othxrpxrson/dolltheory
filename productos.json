@@ -12,7 +12,10 @@
    "precio": 25,
    "talla": "S",
    "tipo": "Tops",
-   "estilo": "Coquette",
+   "estilo": [
+    "Coquette",
+    "Y2K"
+   ],
    "foto": "img/sinfondo/01.webp",
    "disponible": true,
    "estado": "vendido"
@@ -225,7 +228,8 @@
    "tipo": "Tops",
    "estilo": "Gótico",
    "foto": "img/sinfondo/21.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "vendido"
   },
   {
    "id": "22",
@@ -266,7 +270,8 @@
    "tipo": "Tops",
    "estilo": "Gótico",
    "foto": "img/sinfondo/25.webp",
-   "disponible": true
+   "disponible": true,
+   "estado": "vendido"
   },
   {
    "id": "26",
@@ -579,7 +584,8 @@
    "estilo": "Grunge",
    "foto": "img/sinfondo/53.webp",
    "disponible": true,
-   "detalle": "Tiene detalles de uso, por eso está a precio especial."
+   "detalle": "Tiene detalles de uso, por eso está a precio especial.",
+   "estado": "vendido"
   }
  ],
  "separar": "Separa tu prenda desde S/ 6"

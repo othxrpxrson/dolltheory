@@ -132,3 +132,13 @@ a{color:var(--rosa2)}
   .vista-info h2{font-size:1.5rem}
   .vista-info .btn{width:100%;box-sizing:border-box;text-align:center}
 }
+
+/* Apartado «Otros» */
+.otros{margin-top:2.5rem}
+.otros-titulo{text-align:center;font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:2.2rem;color:var(--rosa2)}
+.otros-sub{text-align:center;color:var(--rosa1);opacity:.8;margin-bottom:1.2rem}
+.resumen{font-size:.85rem;opacity:.85}
+.escena.foto img{width:100%;height:100%;object-fit:cover;animation:none;filter:none}
+.vista-escena.foto img{object-fit:contain;animation:none;border-radius:12px}
+.vista-escena .vista-fotos .mini img{position:static;width:100%;height:100%;padding:0;border-radius:0;object-fit:cover}
+@media(max-width:699px){.vista-escena.foto img{height:calc(100% - 5.6rem)}}

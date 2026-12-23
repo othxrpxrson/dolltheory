@@ -90,7 +90,7 @@ function pintar() {
   $('lista').innerHTML = datos.productos.filter(p => p.nombre.toLowerCase().includes(q)).map(p => {
     const e = estadoDe(p);
     return `<div class="item ${e}" data-id="${p.id}"><img src="${p.foto}" alt="">
-      <div class="datos"><b>${p.id} · ${p.nombre}</b><small>S/ ${p.precio} · Talla ${p.talla}</small></div>
+      <div class="datos"><b>${p.id} · ${p.nombre}</b><small>S/ ${p.precio} · ${p.talla ? 'Talla ' + p.talla : p.tipo}</small></div>
       <div class="estados">${['disponible', 'separado', 'vendido'].map(x => `<button data-e="${x}" aria-pressed="${x === e}">${x[0].toUpperCase() + x.slice(1)}</button>`).join('')}</div>
       <div class="estilos"><span>Estilo:</span>${[...new Set([...ESTILOS, ...datos.productos.flatMap(x => lst(x.estilo))])].map(s => `<button data-s="${s}" aria-pressed="${lst(p.estilo).includes(s)}">${s}</button>`).join('')}</div>
       <label class="det"><span>Detalle:</span><input data-d value="${(p.detalle || '').replace(/"/g, '&quot;')}" placeholder="ej. pequeña mancha, cierre flojo (vacío = sin detalle)"></label></div>`;

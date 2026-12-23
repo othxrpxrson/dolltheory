@@ -686,6 +686,54 @@
       "estilo": "Gótico",
       "foto": "img/sinfondo/63.webp",
       "disponible": true
+    },
+    {
+      "id": "C1",
+      "seccion": "otros",
+      "nombre": "iPhone 11 Pro 256 GB plata",
+      "precio": 870,
+      "tipo": "Celular",
+      "resumen": "84% batería · estado 9/10",
+      "specs": [
+        "84% batería",
+        "Ambos IMEI libres",
+        "Libre de iCloud",
+        "Sin Face ID",
+        "Estado estético 9/10",
+        "Entrega en Perú"
+      ],
+      "foto": "img/otros/c1-1.webp",
+      "fotos": [
+        "img/otros/c1-1.webp",
+        "img/otros/c1-2.webp",
+        "img/otros/c1-3.webp",
+        "img/otros/c1-4.webp"
+      ],
+      "disponible": true
+    },
+    {
+      "id": "C2",
+      "seccion": "otros",
+      "nombre": "iPhone 11 256 GB lila",
+      "precio": 670,
+      "tipo": "Celular",
+      "resumen": "100% batería · estado 7/10",
+      "specs": [
+        "100% batería",
+        "Ambos IMEI libres",
+        "Libre de iCloud",
+        "Sin Face ID",
+        "Estado estético 7/10",
+        "Entrega en Perú"
+      ],
+      "foto": "img/otros/c2-1.webp",
+      "fotos": [
+        "img/otros/c2-1.webp",
+        "img/otros/c2-2.webp",
+        "img/otros/c2-3.webp",
+        "img/otros/c2-4.webp"
+      ],
+      "disponible": true
     }
   ],
   "separar": "Separa tu prenda desde S/ 6"

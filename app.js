@@ -17,7 +17,7 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   $('cinta').innerHTML = tira + tira;
 
   // Mensaje para el chat: nombre, precio y enlace a la foto de la prenda
-  const mensaje = p => `Hola! Quiero pedir: ${p.nombre} (talla ${p.talla}) - S/ ${p.precio}
+  const mensaje = p => `Hola! Quiero pedir: ${p.nombre}${p.talla ? ` (talla ${p.talla})` : ''} - S/ ${p.precio}
 ${new URL(p.foto, location.href).href}`;
   const pedir = p => d.whatsapp
     ? `<a class="btn" href="https://wa.me/${d.whatsapp}?text=${encodeURIComponent(mensaje(p))}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
@@ -39,8 +39,9 @@ ${new URL(p.foto, location.href).href}`;
   const lst = v => [].concat(v || []).filter(Boolean);
   const SING = { Abrigos: 'Abrigo', Vestidos: 'Vestido', Tops: 'Top', Pantalones: 'Pantalón', Conjuntos: 'Conjunto', Corsets: 'Corset', Faldas: 'Falda', Shorts: 'Short' };
   const filtro = { tipo: 'Todo', estilo: 'Todo' };
+  const otro = p => p.seccion === 'otros';
   const pintar = () => {
-    const lista = d.productos.filter(p => (filtro.tipo === 'Todo' || p.tipo === filtro.tipo) && (filtro.estilo === 'Todo' || lst(p.estilo).includes(filtro.estilo)));
+    const lista = d.productos.filter(p => !otro(p) && (filtro.tipo === 'Todo' || p.tipo === filtro.tipo) && (filtro.estilo === 'Todo' || lst(p.estilo).includes(filtro.estilo)));
     if (!lista.length) { $('grid').innerHTML = '<p class="vacio">No hay prendas con ese filtro ✦</p>'; return; }
     $('grid').innerHTML = lista.map((p, i) => `<article class="card${sep(p) ? ' separado' : ''}" style="transition-delay:${(i % 4) * 80}ms">
       <div class="card-in">
@@ -58,18 +59,37 @@ ${new URL(p.foto, location.href).href}`;
     $('grid').querySelectorAll('.card').forEach(c => obs.observe(c));
   };
 
+  // Apartado «Otros»: no entra en los filtros de ropa
+  const otros = d.productos.filter(otro);
+  $('otros').hidden = !otros.length;
+  $('grid-otros').innerHTML = otros.map((p, i) => `<article class="card${sep(p) ? ' separado' : ''}" style="transition-delay:${(i % 4) * 80}ms">
+    <div class="card-in">
+      <div class="escena foto" data-id="${p.id}" style="${tono(i)}">
+        <span class="etiqueta">${p.tipo}</span>
+        ${sep(p) ? '<span class="sello">Separado</span>' : ''}
+        <img src="${p.foto}" alt="${p.nombre}" loading="lazy">
+      </div>
+      <div class="info"><h2>${p.nombre}</h2>
+        <div class="meta"><span class="precio">S/ ${p.precio}</span></div>
+        <p class="resumen">${p.resumen}</p>
+        ${pedir(p)}</div>
+    </div></article>`).join('');
+  $('grid-otros').querySelectorAll('.card').forEach(c => obs.observe(c));
+
   // Vista ampliada al tocar la prenda
-  $('grid').onclick = e => {
+  $('grid').onclick = $('grid-otros').onclick = e => {
     const esc = e.target.closest('.escena'); if (!esc) return;
     const p = d.productos.find(x => x.id === esc.dataset.id);
-    $('vista').querySelector('.vista-escena').style.cssText = tono(+p.id);
+    $('vista').querySelector('.vista-escena').style.cssText = tono(+p.id || 0);
     $('vista-img').src = p.foto; $('vista-img').alt = p.nombre;
     $('vista-nombre').textContent = p.nombre;
     $('vista-precio').textContent = `S/ ${p.precio}`;
-    $('vista-talla').textContent = `Talla ${p.talla}`;
+    $('vista-talla').textContent = otro(p) ? p.specs.join(' · ') : `Talla ${p.talla}`;
+    $('vista').querySelector('.vista-escena').classList.toggle('foto', otro(p));
     $('vista-detalle').textContent = p.detalle ? `⚠ ${p.detalle}` : '';
-    $('vista-fotos').innerHTML = p.foto2 ? [p.foto, p.foto2].map((f, i) => `<button class="mini${i ? '' : ' activa'}" data-f="${f}"><img src="${f}" alt="Foto ${i + 1}"></button>`).join('') : '';
-    $('vista-sep').textContent = sep(p) ? '' : `✦ ${d.separar}`;
+    const fotos = p.fotos || (p.foto2 ? [p.foto, p.foto2] : []);
+    $('vista-fotos').innerHTML = fotos.length ? fotos.map((f, i) => `<button class="mini${i ? '' : ' activa'}" data-f="${f}"><img src="${f}" alt="Foto ${i + 1}"></button>`).join('') : '';
+    $('vista-sep').textContent = sep(p) || otro(p) ? '' : `✦ ${d.separar}`;
     $('vista-btn').innerHTML = sep(p) ? '<p class="sello-txt">Separado · escríbenos por si se libera</p>' + pedir(p) : pedir(p);
     $('vista').showModal();
   };
@@ -89,7 +109,7 @@ ${new URL(p.foto, location.href).href}`;
   $('grid').onpointerout = e => { const c = e.target.closest('.card-in'); if (c && !c.contains(e.relatedTarget)) c.style.transform = ''; };
 
   const fila = (clave, nombre) => `<div class="fila" data-clave="${clave}"><span class="fila-nombre">${nombre}</span>` +
-    ['Todo', ...new Set(d.productos.flatMap(p => lst(p[clave])))].map(t => `<button aria-pressed="${t === 'Todo'}">${t}</button>`).join('') + '</div>';
+    ['Todo', ...new Set(d.productos.filter(p => !otro(p)).flatMap(p => lst(p[clave])))].map(t => `<button aria-pressed="${t === 'Todo'}">${t}</button>`).join('') + '</div>';
   $('filtros').innerHTML = fila('tipo', 'Prenda') + fila('estilo', 'Estilo');
   $('filtros').onclick = e => {
     if (e.target.tagName !== 'BUTTON') return;

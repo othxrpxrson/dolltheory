@@ -19,8 +19,9 @@ fetch('productos.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   // Mensaje para el chat: nombre, precio y enlace a la foto de la prenda
   const mensaje = p => `Hola! Quiero pedir: ${p.nombre}${p.talla ? ` (talla ${p.talla})` : ''} - S/ ${p.precio}
 ${new URL(p.foto, location.href).href}`;
-  const pedir = p => d.whatsapp
-    ? `<a class="btn" href="https://wa.me/${d.whatsapp}?text=${encodeURIComponent(mensaje(p))}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
+  // Un producto puede tener su propio WhatsApp (campo «whatsapp»)
+  const pedir = p => (p.whatsapp || d.whatsapp)
+    ? `<a class="btn" href="https://wa.me/${p.whatsapp || d.whatsapp}?text=${encodeURIComponent(mensaje(p))}" target="_blank" rel="noopener">Pedir por WhatsApp</a>`
     : `<a class="btn" data-pedir="${p.id}" href="${ig}?text=${encodeURIComponent(mensaje(p))}" target="_blank" rel="noopener">Pedir por Instagram</a>`;
   // Instagram no deja adjuntar fotos por enlace: se copia el mensaje con la foto para pegarlo en el chat
   document.addEventListener('click', e => {

@@ -71,7 +71,7 @@ ${new URL(p.foto, location.href).href}`;
       </div>
       <div class="info"><h2>${p.nombre}</h2>
         <div class="meta"><span class="precio">S/ ${p.precio}</span></div>
-        <p class="resumen">${p.resumen}</p>
+        <ul class="datos-lista">${p.specs.map(x => `<li>${x}</li>`).join('')}</ul>
         ${pedir(p)}</div>
     </div></article>`).join('');
   $('grid-otros').querySelectorAll('.card').forEach(c => obs.observe(c));
@@ -84,7 +84,8 @@ ${new URL(p.foto, location.href).href}`;
     $('vista-img').src = p.foto; $('vista-img').alt = p.nombre;
     $('vista-nombre').textContent = p.nombre;
     $('vista-precio').textContent = `S/ ${p.precio}`;
-    $('vista-talla').textContent = otro(p) ? p.specs.join(' · ') : `Talla ${p.talla}`;
+    $('vista-talla').textContent = otro(p) ? '' : `Talla ${p.talla}`;
+    $('vista-datos').innerHTML = otro(p) ? p.specs.map(x => `<li>${x}</li>`).join('') : '';
     $('vista').querySelector('.vista-escena').classList.toggle('foto', otro(p));
     $('vista-detalle').textContent = p.detalle ? `⚠ ${p.detalle}` : '';
     const fotos = p.fotos || (p.foto2 ? [p.foto, p.foto2] : []);

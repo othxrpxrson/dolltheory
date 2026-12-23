@@ -147,3 +147,7 @@ a{color:var(--rosa2)}
 .datos-lista li::before{content:"✦ ";color:var(--rosa2)}
 .datos-lista:empty{display:none}
 .escena.foto img[src$=".png"]{position:absolute;left:11%;top:11%;width:78%;height:82%;object-fit:contain;filter:drop-shadow(0 10px 18px rgba(0,0,0,.6));animation:levitar 4.5s ease-in-out infinite}
+.vista-escena.foto img{position:absolute;left:8%;top:4%;width:84%;height:calc(100% - 5.6rem)}
+@media(min-width:700px){.vista-escena.foto{min-height:min(520px,80vh)}}
+.vista{margin:auto;inset:0;overflow-x:hidden}
+@media(min-width:700px){.vista-escena{aspect-ratio:auto;min-height:min(460px,78vh)}.vista-escena:not(.foto) img{position:absolute;left:10%;top:10%;width:80%;height:80%}}

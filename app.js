@@ -71,7 +71,6 @@ ${new URL(p.foto, location.href).href}`;
       </div>
       <div class="info"><h2>${p.nombre}</h2>
         <div class="meta"><span class="precio">S/ ${p.precio}</span></div>
-        <ul class="datos-lista">${p.specs.map(x => `<li>${x}</li>`).join('')}</ul>
         ${pedir(p)}</div>
     </div></article>`).join('');
   $('grid-otros').querySelectorAll('.card').forEach(c => obs.observe(c));
